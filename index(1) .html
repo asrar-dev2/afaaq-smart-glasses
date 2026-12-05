@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آفاق | نظارة ذكية لقياس أبعاد الغرفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#2A8584;--ink:#25243A;--bg:#F3F2F7;--lav:#CBC9D6;--sky:#DFE8FD;--white:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:"IBM Plex Sans Arabic","Montserrat",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+header{padding:36px 0 8px}
+header .en{font-family:"Montserrat",sans-serif;font-weight:400;letter-spacing:.2em;font-size:.8rem;color:var(--teal);direction:ltr;text-align:right}
+h1{font-size:2.4rem;line-height:1.3;margin-top:4px}
+header p{max-width:34em;margin-top:8px}
+.proto{display:inline-block;margin-top:12px;font-size:.85rem;border:2px solid var(--teal);color:var(--teal);border-radius:999px;padding:0 12px}
+
+.calc{background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:20px;margin:24px 0}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.plan{background:var(--sky);border-radius:12px;margin-bottom:16px}
+.plan svg{display:block;width:100%;height:auto}
+.plan text{font-family:"Montserrat",sans-serif;font-size:12px;fill:var(--ink)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{display:block;font-size:.9rem;font-weight:500}
+input{width:100%;font:inherit;font-family:"Montserrat",sans-serif;padding:8px 10px;margin-top:4px;border:2px solid var(--lav);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.tile{margin-top:12px}
+dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-top:16px}
+dt{padding:8px 0;border-top:1px solid var(--lav)}
+dd{padding:8px 0;border-top:1px solid var(--lav);font-family:"Montserrat",sans-serif;font-weight:600;text-align:left;direction:ltr}
+.hint{font-size:.8rem;opacity:.75;margin-top:10px}
+
+section{margin:36px 0}
+h2.s{font-size:1.4rem;margin-bottom:12px}
+ol.steps{list-style:none;padding:0;display:grid;gap:10px}
+ol.steps li{background:var(--white);border-right:6px solid var(--teal);border-radius:10px;padding:10px 14px}
+ol.steps b{display:block}
+.bar{margin-bottom:14px}
+.bar span{display:flex;justify-content:space-between;font-size:.95rem}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--lav);margin-top:4px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--teal);border-radius:7px}
+.story p{margin-bottom:10px}
+footer{background:var(--ink);color:var(--lav);padding:20px;text-align:center;font-size:.85rem;margin-top:48px}
+@media (max-width:420px){.fields{grid-template-columns:1fr 1fr 1fr;gap:6px}h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="en">SMART AFAAQ GLASSES</div>
+  <h1>آفاق</h1>
+  <p>نظارة ذكية فكرتها: تقيسين أبعاد الغرفة بدون شريط قياس، وتظهر لك الأرقام في تطبيق على جوالك.</p>
+  <span class="proto">نموذج توضيحي: النظارة لم تُصنع بعد</span>
+</header>
+
+<main>
+<div class="calc" id="calc">
+  <h2>جرّبي الحاسبة: أدخلي أبعاد الغرفة بالمتر</h2>
+  <div class="plan" aria-hidden="true">
+    <svg viewBox="0 0 300 190" id="plan">
+      <rect id="room" x="40" y="30" width="220" height="120" fill="#fff" stroke="#25243A" stroke-width="2.5"/>
+      <line id="lineL" stroke="#2A8584" stroke-width="2"/>
+      <line id="lineW" stroke="#2A8584" stroke-width="2"/>
+      <text id="txtL" text-anchor="middle"></text>
+      <text id="txtW" text-anchor="middle"></text>
+    </svg>
+  </div>
+  <div class="fields">
+    <label>الطول<input id="l" type="number" min="0" step="0.1" value="5" inputmode="decimal"></label>
+    <label>العرض<input id="w" type="number" min="0" step="0.1" value="4" inputmode="decimal"></label>
+    <label>الارتفاع<input id="h" type="number" min="0" step="0.1" value="3" inputmode="decimal"></label>
+  </div>
+  <label class="tile">مقاس بلاطة الأرضية (سم، مربعة)<input id="t" type="number" min="1" step="1" value="60" inputmode="numeric"></label>
+  <dl aria-live="polite">
+    <dt>مساحة الأرضية</dt><dd id="oFloor">—</dd>
+    <dt>المحيط</dt><dd id="oPeri">—</dd>
+    <dt>مساحة الجدران</dt><dd id="oWalls">—</dd>
+    <dt>الحجم</dt><dd id="oVol">—</dd>
+    <dt>عدد البلاطات (مع 10% زيادة)</dt><dd id="oTiles">—</dd>
+    <dt>دهان الجدران (طبقتان)</dt><dd id="oPaint">—</dd>
+  </dl>
+  <p class="hint">الأرقام تقديرية: الدهان محسوب على 10 م² لكل لتر، وبدون خصم الأبواب والنوافذ.</p>
+</div>
+
+<section>
+  <h2 class="s">كيف تشتغل؟</h2>
+  <ol class="steps">
+    <li><b>ربط النظارة بالتطبيق</b>تدخلين رقم النظارة في تطبيق آفاق.</li>
+    <li><b>القياس</b>تنظرين إلى الغرفة، والنظارة تلتقط الأبعاد (الطول والعرض).</li>
+    <li><b>العرض والحفظ</b>تظهر القياسات في التطبيق وتنحفظ لك.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="s">هل الناس تحتاجها؟</h2>
+  <p style="margin-bottom:14px">استبيان شاركت فيه مع زميلاتي: 123 رد.</p>
+  <div class="bar"><span>رأوا أنها تقلل الجهد والوقت<b dir="ltr">86.2%</b></span><i><b style="width:86.2%"></b></i></div>
+  <div class="bar"><span>رأوا أن الفكرة مفيدة مستقبلًا<b dir="ltr">78.9%</b></span><i><b style="width:78.9%"></b></i></div>
+  <div class="bar"><span>اختاروا "موافق" على احتياجهم لها<b dir="ltr">48%</b></span><i><b style="width:48%"></b></i></div>
+</section>
+
+<section class="story">
+  <h2 class="s">قصة المشروع</h2>
+  <p>بدأت الفكرة في مقرر هندسة البرمجيات بالكلية التقنية للبنات بمكة، وعملناها كفريق من خمس متدربات تحت إشراف أ/ عفاف العتيبي. كانت الفكرة الأساسية مني. أما هذا الموقع، بصفحته وحاسبته التفاعلية، فأنشأته بنفسي.</p>
+  <p>المشكلة اللي نحاول نحلها: صعوبة قياس الأبعاد على المهندسين وعلى الفرد العادي.</p>
+</section>
+</main>
+</div>
+<footer>أسرار العتيبي | خريجة دبلوم برمجة وتطوير ويب</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,u)=>Number.isFinite(n)?n.toLocaleString('en',{maximumFractionDigits:1})+' '+u:'—';
+function update(){
+  const L=parseFloat($('l').value),W=parseFloat($('w').value),H=parseFloat($('h').value),T=parseFloat($('t').value);
+  const ok=L>0&&W>0&&H>0;
+  // plan drawing
+  if(L>0&&W>0){
+    const s=Math.min(220/L,120/W),rw=L*s,rh=W*s,x=150-rw/2,y=95-rh/2;
+    const r=$('room');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',rw);r.setAttribute('height',rh);
+    const ly=y+rh+16,wx=x-14;
+    const a=$('lineL');a.setAttribute('x1',x);a.setAttribute('x2',x+rw);a.setAttribute('y1',ly);a.setAttribute('y2',ly);
+    const b=$('lineW');b.setAttribute('x1',wx);b.setAttribute('x2',wx);b.setAttribute('y1',y);b.setAttribute('y2',y+rh);
+    const tl=$('txtL');tl.setAttribute('x',150);tl.setAttribute('y',ly+16);tl.textContent=L+' m';
+    const tw=$('txtW');tw.setAttribute('x',wx-6);tw.setAttribute('y',95);tw.setAttribute('text-anchor','end');tw.textContent=W+' m';
+  }
+  const floor=L*W,peri=2*(L+W),walls=peri*H;
+  $('oFloor').textContent=ok||(L>0&&W>0)?fmt(floor,'m²'):'—';
+  $('oPeri').textContent=L>0&&W>0?fmt(peri,'m'):'—';
+  $('oWalls').textContent=ok?fmt(walls,'m²'):'—';
+  $('oVol').textContent=ok?fmt(floor*H,'m³'):'—';
+  $('oTiles').textContent=(L>0&&W>0&&T>0)?Math.ceil(floor/((T/100)**2)*1.1).toLocaleString('en'):'—';
+  $('oPaint').textContent=ok?fmt(walls*2/10,'L'):'—';
+}
+['l','w','h','t'].forEach(i=>$(i).addEventListener('input',update));
+update();
+</script>
+</body>
+</html>
